@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="rw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b3b">
+<title>HAFIYANGE — Serivisi ukeneye, hafi yawe!</title>
+<style>
+:root{--green:#075b3b;--blue:#1266cc;--light:#f3f7f5;--ink:#17231e;--muted:#63736b;--gold:#f2b632}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--light);color:var(--ink)}
+header{background:white;border-bottom:1px solid #e2eae5;position:sticky;top:0;z-index:5}
+nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:900;letter-spacing:.3px;color:var(--green)}.brand span{color:var(--blue)}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--green);color:white}
+nav .secondary,.secondary{background:#e8f1ec;color:var(--green)}
+main{max-width:1100px;margin:auto;padding:22px 18px 50px}
+.hero{background:linear-gradient(120deg,#06452f,#08734a);color:white;padding:30px 24px;border-radius:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 8px}.hero p{font-size:1.08rem;max-width:560px;color:#e2f5e9}
+.heroMark{font-size:5rem;text-align:center}.search{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.search input{flex:1;min-width:180px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8d0;border-radius:10px;background:white;font:inherit}
+.search input{width:auto}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 13px}.sectionHead h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.category,.panel,.provider{background:white;border:1px solid #e0e9e3;border-radius:16px;padding:16px}
+.category{cursor:pointer;text-align:center;font-weight:750}.category .emoji{font-size:2rem;display:block;margin-bottom:7px}
+.category:hover{border-color:var(--green);transform:translateY(-1px)}
+.panel{margin-top:20px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:6px}
+.field{margin-bottom:12px}.full{grid-column:1/-1}
+.providerList{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.provider h3{margin:4px 0}.provider p{margin:6px 0;color:var(--muted);font-size:.94rem}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e7f4ec;color:var(--green);font-size:.78rem;font-weight:800}
+.premium{background:#fff3d5;color:#815400}.muted{color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:.9rem}
+.notice{background:#fff8e5;border:1px solid #f0d99b;border-radius:12px;padding:12px;margin-top:15px;font-size:.9rem}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #8bc8a5;outline-offset:1px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.heroMark{display:none}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}nav{gap:8px}}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="brand">HAFI<span>YANGE</span></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <select id="language" aria-label="Language" style="width:auto;padding:9px"><option value="rw">Kinyarwanda</option><option value="en">English</option></select>
+    <button class="secondary" id="showRegister">Iyandikishe</button>
+  </div>
+</nav></header>
+<main>
+<section class="hero">
+ <div><h1 id="heroTitle">Serivisi ukeneye, hafi yawe!</h1>
+ <p id="heroSub">Shaka abatekinisiye, abakanishi, abafundi, abogoshi n'abasukura amazu mu Rwanda hose.</p>
+ <div class="search"><input id="searchBox" placeholder="Andika serivisi cyangwa akarere..."><button id="searchBtn">Shaka</button></div>
+ </div><div class="heroMark">🏠🤝</div>
+</section>
+
+<div class="sectionHead"><h2 id="catTitle">Hitamo serivisi</h2><span class="muted" id="nationwide">Rwanda yose</span></div>
+<section class="grid" id="categories">
+ <button class="category" data-cat="Abatekinisiye"><span class="emoji">🛠️</span>Abatekinisiye</button>
+ <button class="category" data-cat="Abakanishi"><span class="emoji">🚗</span>Abakanishi</button>
+ <button class="category" data-cat="Abafundi"><span class="emoji">🧱</span>Abafundi</button>
+ <button class="category" data-cat="Abogoshi"><span class="emoji">💈</span>Abogoshi</button>
+ <button class="category" data-cat="Isuku"><span class="emoji">🧹</span>Isuku</button>
+</section>
+
+<section class="panel">
+ <div class="sectionHead" style="margin-top:0"><h2 id="resultsTitle">Abatanga serivisi bemejwe</h2><span class="pill">Verified</span></div>
+ <div id="providers" class="providerList"><p class="muted">Nta mutanga serivisi urashyirwamo. Ushobora kwiyandikisha kugira ngo utangire.</p></div>
+</section>
+
+<section class="panel" id="registerPanel">
+ <div class="sectionHead" style="margin-top:0"><h2 id="registerTitle">Iyandikishe utange serivisi</h2><span class="pill">FREE</span></div>
+ <p class="muted" id="registerHelp">Uzuza amakuru yawe. Ubuyobozi buzabanza kuyasuzuma mbere y'uko ugaragara ku bakiriya.</p>
+ <form id="providerForm" class="formgrid">
+  <div class="field"><label for="name">Amazina</label><input id="name" required maxlength="70" placeholder="Amazina yawe"></div>
+  <div class="field"><label for="phone">Telefone</label><input id="phone" required inputmode="tel" placeholder="07XXXXXXXX"></div>
+  <div class="field"><label for="category">Serivisi utanga</label><select id="category" required><option value="">Hitamo</option><option>Abatekinisiye</option><option>Abakanishi</option><option>Abafundi</option><option>Abogoshi</option><option>Isuku</option></select></div>
+  <div class="field"><label for="district">Akarere ukoreramo</label><input id="district" required placeholder="Urugero: Gasabo"></div>
+  <div class="field full"><label for="description">Sobanura serivisi utanga</label><textarea id="description" rows="3" maxlength="300" placeholder="Andika muri make ibyo ukora"></textarea></div>
+  <div class="full"><button class="btn" type="submit" id="submitProvider">Ohereza ubusabe</button></div>
+ </form>
+ <div id="formMessage" class="notice hidden"></div>
+</section>
+
+<section class="panel">
+ <h2 id="premiumTitle">Free na Premium</h2>
+ <p id="premiumText">Kwiyandikisha ni ubuntu. Premium izafasha abatanga serivisi kongera kugaragara no kubona imibare y'abarebye urupapuro rwabo. Ibiciro bizatangazwa nyuma.</p>
+ <span class="pill">FREE</span> <span class="pill premium">PREMIUM — coming soon</span>
+</section>
+<section class="notice"><strong>Icyitonderwa:</strong> Iyi ni verisiyo y'igerageza. Amakuru abikwa muri browser y'iki gikoresho gusa. Kwiyandikisha ntibiragera ku buyobozi nyabwo; ntushyiremo amakuru y'ibanga cyangwa ay'ingenzi.</section>
+</main>
+<footer>HAFIYANGE · Serivisi ukeneye, hafi yawe!<br>Powered by ALPHA</footer>
+<script>
+const $=id=>document.getElementById(id);
+let activeCategory="", query="";
+let lang="rw";
+let providers=JSON.parse(localStorage.getItem("hafiyange_demo_providers")||"[]");
+const copy={
+rw:{hero:"Serivisi ukeneye, hafi yawe!",sub:"Shaka abatekinisiye, abakanishi, abafundi, abogoshi n'abasukura amazu mu Rwanda hose.",search:"Shaka",placeholder:"Andika serivisi cyangwa akarere...",cats:"Hitamo serivisi",results:"Abatanga serivisi bemejwe",register:"Iyandikishe utange serivisi",help:"Uzuza amakuru yawe. Ubuyobozi buzabanza kuyasuzuma mbere y'uko ugaragara ku bakiriya.",submit:"Ohereza ubusabe",sent:"Ubusabe bwawe bwabitswe muri iyi prototype. Ntabwo bwoherejwe ku buyobozi nyabwo.",empty:"Nta mutanga serivisi uhuye n'ibyo washakishije.",premium:"Kwiyandikisha ni ubuntu. Premium izafasha abatanga serivisi kongera kugaragara no kubona imibare y'abarebye urupapuro rwabo. Ibiciro bizatangazwa nyuma."},
+en:{hero:"The service you need, close to you!",sub:"Find technicians, mechanics, builders, barbers and home cleaners across Rwanda.",search:"Search",placeholder:"Enter a service or district...",cats:"Choose a service",results:"Approved service providers",register:"Register as a provider",help:"Submit your details. An administrator must review them before they appear to customers.",submit:"Submit application",sent:"Your request is saved in this prototype only. It has not been sent to a real administrator.",empty:"No providers match your search.",premium:"Registration is free. Premium will offer better visibility and profile-view statistics. Prices will be announced later."}
+};
+function render(){
+ const list=providers.filter(p=>p.approved && (!activeCategory||p.category===activeCategory) && ((p.name+" "+p.category+" "+p.district+" "+p.description).toLowerCase().includes(query.toLowerCase())));
+ $("providers").innerHTML=list.length?list.map(p=>`<article class="provider"><span class="pill">✓ Verified</span><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.category)} · ${escapeHtml(p.district)}</p><p>${escapeHtml(p.description||"")}</p><a href="tel:${encodeURIComponent(p.phone)}">📞 ${escapeHtml(p.phone)}</a></article>`).join(""):`<p class="muted">${copy[lang].empty}</p>`;
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setLang(v){lang=v;let c=copy[v];$("heroTitle").textContent=c.hero;$("heroSub").textContent=c.sub;$("searchBtn").textContent=c.search;$("searchBox").placeholder=c.placeholder;$("catTitle").textContent=c.cats;$("resultsTitle").textContent=c.results;$("registerTitle").textContent=c.register;$("registerHelp").textContent=c.help;$("submitProvider").textContent=c.submit;$("premiumText").textContent=c.premium;render();}
+$("language").addEventListener("change",e=>setLang(e.target.value));
+$("searchBtn").addEventListener("click",()=>{query=$("searchBox").value.trim();render();});
+$("searchBox").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();query=e.target.value.trim();render();}});
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{activeCategory=activeCategory===b.dataset.cat?"":b.dataset.cat;render();}));
+$("showRegister").addEventListener("click",()=>$("registerPanel").scrollIntoView({behavior:"smooth"}));
+$("providerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const p={name:$("name").value.trim(),phone:$("phone").value.trim(),category:$("category").value,district:$("district").value.trim(),description:$("description").value.trim(),approved:false,createdAt:new Date().toISOString()};
+ providers.push(p);localStorage.setItem("hafiyange_demo_providers",JSON.stringify(providers));
+ $("formMessage").textContent=copy[lang].sent;$("formMessage").classList.remove("hidden");e.target.reset();
+});
+render();
+</script>
+</body></html>
